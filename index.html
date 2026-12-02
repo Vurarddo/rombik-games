@@ -23,6 +23,7 @@
   :root {
     --sky: #dff2fb; --sky-deep: #a7dcf2; --grass: #6cc05a; --grass-deep: #3f8f3a;
     --orange: #f3722c; --orange-ink: #b84a10; --sun: #ffcc33;
+    --badge-bg: #b84a10; --badge-ink: #ffffff;
     --bg: #fffdf7; --card: #ffffff; --ink: #2a2622; --muted: #6a625a; --line: #ece4d6;
     --shadow: 0 10px 30px rgba(60, 40, 20, .10);
   }
@@ -30,6 +31,7 @@
     :root:not([data-theme="light"]) {
       --sky: #14243a; --sky-deep: #1e3a5c; --grass: #3f8f3a; --grass-deep: #2c6a29;
       --orange: #ff8a4c; --orange-ink: #ffb78f; --sun: #ffd65c;
+      --badge-bg: #ff8a4c; --badge-ink: #121418;
       --bg: #121418; --card: #1c1f25; --ink: #eceae6; --muted: #a9a49c; --line: #2c3038;
       --shadow: 0 10px 30px rgba(0, 0, 0, .35);
     }
@@ -37,6 +39,7 @@
   :root[data-theme="dark"] {
     --sky: #14243a; --sky-deep: #1e3a5c; --grass: #3f8f3a; --grass-deep: #2c6a29;
     --orange: #ff8a4c; --orange-ink: #ffb78f; --sun: #ffd65c;
+    --badge-bg: #ff8a4c; --badge-ink: #121418;
     --bg: #121418; --card: #1c1f25; --ink: #eceae6; --muted: #a9a49c; --line: #2c3038;
     --shadow: 0 10px 30px rgba(0, 0, 0, .35);
   }
@@ -104,6 +107,8 @@
   .seasonal { margin-top: 36px; }
   .seasonal h3 { margin: 0 0 4px; font-size: 1.25rem; }
   .seasonal .sub { margin-bottom: 16px; }
+  .games li.new { border-color: var(--orange); }
+  .games li.new::after { content: attr(data-new); margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-ink); font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; vertical-align: 2px; }
   .games li.free::after { content: attr(data-free); margin-left: 6px; font-size: .78rem; color: var(--grass-deep); font-weight: 800; }
 
   .parents { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -263,42 +268,42 @@
       <p class="sub" lang="pl">Każda gra ma kilka polanek, od najprostszej do nieco trudniejszej, a gry pamiętają, co już pokazały, więc następnym razem czekają inne obrazki, zwierzęta i rzeczy. Stale dodajemy nowe gry, a z każdą aktualizacją na łące pojawiają się nowe domki.</p>
       <ul class="games" lang="uk">
         <li class="free" data-free="безкоштовно">Форми</li><li class="free" data-free="безкоштовно">Розміри</li>
-        <li>Лічба</li><li>Кольори</li><li>Мишачий лабіринт</li><li>Розмальовка</li><li>Урожай</li><li>Збери ціле</li><li>Хованки</li>
+        <li>Лічба</li><li>Кольори</li><li class="new" data-new="нова">Мишачий лабіринт</li><li>Розмальовка</li><li>Урожай</li><li>Збери ціле</li><li>Хованки</li>
         <li>Нагодуй звірят</li><li>Знайди пару</li><li>Що буде далі</li><li>Мама і малюк</li>
         <li>Помий звірят</li><li>Проведи доріжкою</li><li>Пазл</li>
         <li class="soon">+ нові ігри незабаром</li>
       </ul>
       <ul class="games" lang="en">
         <li class="free" data-free="free">Shapes</li><li class="free" data-free="free">Sizes</li>
-        <li>Counting</li><li>Colours</li><li>Mouse maze</li><li>Colouring</li><li>Harvest</li><li>Building</li><li>Hide and seek</li>
+        <li>Counting</li><li>Colours</li><li class="new" data-new="new">Mouse maze</li><li>Colouring</li><li>Harvest</li><li>Building</li><li>Hide and seek</li>
         <li>Feeding</li><li>Find a pair</li><li>What comes next</li><li>Mother and baby</li>
         <li>Wash the animals</li><li>Lead the way home</li><li>Puzzle</li>
         <li class="soon">+ new games coming</li>
       </ul>
       <ul class="games" lang="ru">
         <li class="free" data-free="бесплатно">Формы</li><li class="free" data-free="бесплатно">Размеры</li>
-        <li>Счёт</li><li>Цвета</li><li>Мышкин лабиринт</li><li>Раскраска</li><li>Урожай</li><li>Собери целое</li><li>Прятки</li>
+        <li>Счёт</li><li>Цвета</li><li class="new" data-new="новая">Мышкин лабиринт</li><li>Раскраска</li><li>Урожай</li><li>Собери целое</li><li>Прятки</li>
         <li>Покорми зверят</li><li>Найди пару</li><li>Что будет дальше</li><li>Мама и малыш</li>
         <li>Помой зверят</li><li>Проведи по дорожке</li><li>Пазл</li>
         <li class="soon">+ новые игры скоро</li>
       </ul>
       <ul class="games" lang="de">
         <li class="free" data-free="kostenlos">Formen</li><li class="free" data-free="kostenlos">Größen</li>
-        <li>Zählen</li><li>Farben</li><li>Mäuselabyrinth</li><li>Ausmalen</li><li>Ernte</li><li>Bauen</li><li>Verstecken</li>
+        <li>Zählen</li><li>Farben</li><li class="new" data-new="neu">Mäuselabyrinth</li><li>Ausmalen</li><li>Ernte</li><li>Bauen</li><li>Verstecken</li>
         <li>Füttern</li><li>Paare finden</li><li>Was kommt danach</li><li>Mama und Kind</li>
         <li>Tiere waschen</li><li>Zeig den Weg nach Hause</li><li>Puzzle</li>
         <li class="soon">+ bald neue Spiele</li>
       </ul>
       <ul class="games" lang="es">
         <li class="free" data-free="gratis">Formas</li><li class="free" data-free="gratis">Tamaños</li>
-        <li>Contar</li><li>Colores</li><li>Laberinto del ratón</li><li>Colorear</li><li>Cosecha</li><li>Construir</li><li>Escondite</li>
+        <li>Contar</li><li>Colores</li><li class="new" data-new="nuevo">Laberinto del ratón</li><li>Colorear</li><li>Cosecha</li><li>Construir</li><li>Escondite</li>
         <li>Dar de comer</li><li>Busca la pareja</li><li>¿Qué sigue?</li><li>Mamá y bebé</li>
         <li>Baña a los animales</li><li>Camino a casa</li><li>Rompecabezas</li>
         <li class="soon">+ pronto, juegos nuevos</li>
       </ul>
       <ul class="games" lang="pl">
         <li class="free" data-free="za darmo">Kształty</li><li class="free" data-free="za darmo">Rozmiary</li>
-        <li>Liczenie</li><li>Kolory</li><li>Mysi labirynt</li><li>Kolorowanka</li><li>Zbiory</li><li>Budowanie</li><li>W chowanego</li>
+        <li>Liczenie</li><li>Kolory</li><li class="new" data-new="nowa">Mysi labirynt</li><li>Kolorowanka</li><li>Zbiory</li><li>Budowanie</li><li>W chowanego</li>
         <li>Nakarm zwierzątka</li><li>Znajdź parę</li><li>Co będzie dalej</li><li>Mama i maluch</li>
         <li>Umyj zwierzątka</li><li>Prowadź do domu</li><li>Puzzle</li>
         <li class="soon">+ wkrótce nowe gry</li>
